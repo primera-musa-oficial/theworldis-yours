@@ -1,0 +1,253 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The World Is Yours • Solo para H & A</title>
+  <link rel="stylesheet" href="styles.css?v=10">
+</head>
+<body>
+  <canvas id="hackerBg"></canvas>
+  <canvas id="float3d"></canvas>
+  <div class="cyber-grid"></div>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon"><span>W</span><i class="spark">✦</i></div>
+      <div class="brand-name">TheWorld<span class="grad-text">IsYours</span></div>
+    </div>
+    <div class="ha-top-pill">👑 EXCLUSIVO SOLO PARA <strong>H &amp; A</strong></div><span class="admin-badge">🔒 ACCESO PRIVADO</span>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="globe-header">
+      <canvas id="globe3d" width="420" height="420"></canvas>
+      <div class="hero-title-wrap">
+        <span class="mini-tag">PANEL DE CONTROL</span>
+        <h2 class="fancy-title">The World <span class="grad-text">Is Yours</span></h2>
+        <div id="tonyQuoteBox" class="tony-quote">
+          "El mundo es tuyo, chico... y todo lo que hay en él."
+        </div>
+
+      </div>
+    </div>
+
+    <section id="cardLogin" class="auth-card">
+      <h1>Administrador</h1>
+      <p class="subtitle">Acceso exclusivo autorizado. Ingresa tus credenciales maestras.</p>
+      <form id="formLogin" autocomplete="off">
+        <div class="field">
+          <label for="loginEmail">Usuario o Email Admin</label>
+          <div class="input-box">
+            <svg class="icon-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <input type="text" id="loginEmail" placeholder="admin@theworldisyours.com" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="loginPass">Clave de Acceso</label>
+          <div class="input-box">
+            <input type="password" id="loginPass" placeholder="••••••••" required>
+            <button type="button" id="togglePass" class="icon-btn" aria-label="Mostrar contraseña">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" id="keepSession" checked>
+          <span class="checkmark"></span>
+          <span>Mantener sesión activa en este equipo</span>
+        </label>
+        <button type="submit" class="btn-gradient">Entrar al Panel</button>
+        <div id="loginMsg" class="feedback"></div>
+      </form>
+    </section>
+
+    <p class="bottom-switch" style="font-size: 0.8rem; opacity: 0.78; text-align: center;">
+      The World Is Yours • Exclusivo <span class="link-accent">H &amp; A</span>
+    </p>
+    <!-- PANEL PRINCIPAL PRIVADO (ESTILO DASHBOARD SIN TOKENS) -->
+    <section id="adminDashboard" class="dash-wrap hidden">
+      <div class="dash-top-row">
+        <div>
+          <span class="mini-tag">PANEL EXCLUSIVO • H &amp; A</span>
+          <h1 class="dash-main-title">Dashboard</h1>
+          <p class="dash-sub">Resumen de tus enlaces y de tus cuentas en bloques.</p>
+        </div>
+        <button id="btnLogout" class="btn-logout">Salir</button>
+      </div>
+
+      <!-- Boton principal unico: Enviar enlaces -->
+      <div class="dash-actions-bar">
+        <button id="btnOpenSend" class="btn-gradient btn-send-main">
+          <span>❖</span> Enviar enlaces
+        </button>
+      </div>
+
+      <!-- Tarjeta: En cola -->
+      <div class="stat-card">
+        <div class="stat-row">
+          <span class="stat-label">En cola</span>
+          <span class="stat-icon-blue">⏳</span>
+        </div>
+        <div id="countQueue" class="stat-number">3</div>
+        <div class="stat-desc">cuentas esperando a su bloque</div>
+      </div>
+
+      <!-- Tarjeta: Completados -->
+      <div class="stat-card">
+        <div class="stat-row">
+          <span class="stat-label">Completados</span>
+          <span class="stat-icon-green">✔</span>
+        </div>
+        <div id="countDone" class="stat-number">12</div>
+        <div class="stat-desc">procesados correctamente sin fallos</div>
+      </div>
+
+      <!-- Tarjeta: Caja 3D llenandose con codigo hacker y caritas Anonymous -->
+      <div class="block-card tank-card">
+        <div class="block-header-row">
+          <span id="blockTitle" class="block-title">❖ Bloque #62 llenándose</span>
+          <span id="blockCount" class="block-count">3 / 5</span>
+        </div>
+
+        <div class="hacker-tank">
+          <canvas id="tankCanvas"></canvas>
+          <div id="tankLiquid" class="tank-liquid" style="height: 30%;">
+            <div class="tank-wave"></div>
+          </div>
+          <div class="tank-overlay">
+            <div id="tankBigNum" class="tank-num">3 <small>/ 5</small></div>
+            <span class="tank-tag">CARGANDO BLOQUE H &amp; A</span>
+          </div>
+        </div>
+
+        <p id="blockHint" class="stat-desc" style="margin-top:12px">Faltan 2 cuentas para que se cierre y pase a ejecución.</p>
+      </div>
+
+      <!-- Lista: Mis ultimos enlaces -->
+      <div class="list-card">
+        <div class="list-header">
+          <h3>Mis últimos enlaces</h3>
+          <span class="list-link">En vivo</span>
+        </div>
+        <div id="linksList" class="items-stack"></div>
+      </div>
+
+      <!-- Lista: Actividad reciente (sin -25 ni tokens) -->
+      <div class="list-card">
+        <div class="list-header">
+          <h3>Actividad reciente</h3>
+          <span class="list-link">Historial</span>
+        </div>
+        <div id="activityList" class="items-stack"></div>
+      </div>
+    </section>
+
+        <!-- VISTA DE BLOQUES Y CAJA DE ENLACES (SOLO INTERFAZ VISUAL) -->
+    <section id="blocksView" class="dash-wrap hidden">
+      <div class="dash-top-row">
+        <div>
+          <span class="mini-tag">GESTIÓN POR LOTES • H &amp; A</span>
+          <h1 class="dash-main-title">Bloques</h1>
+          <p class="dash-sub">Organiza tus enlaces por lotes. Cuando el bloque llega a 5 elementos pasa a la cola.</p>
+        </div>
+        <button id="btnBackDash" class="btn-logout" style="background:rgba(56,189,248,.14);color:#7dd3fc;border-color:rgba(56,189,248,.35)">← Dashboard</button>
+      </div>
+
+      <!-- Tarjeta: Bloque en llenado -->
+      <div class="block-card">
+        <div class="stat-row">
+          <span class="block-title" style="color:#ef4444">● Bloque en llenado</span>
+          <span class="stat-desc">56 bloques completados</span>
+        </div>
+        <div class="big-counter-box">
+          <span class="mini-tag" style="margin-bottom:8px">BLOQUE #62</span>
+          <div class="big-counter"><span id="blkFillNum">0</span> <small>/ 5</small></div>
+          <p id="blkFillSub" class="stat-desc">Faltan 5 elementos para completarlo</p>
+          <div class="progress-track" style="margin-top:14px;margin-bottom:0">
+            <div id="blkFillBar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="list-header" style="margin-top:18px;margin-bottom:10px">
+          <h3 style="font-size:.82rem;letter-spacing:1.2px;color:#94a3b8">COLA DE EJECUCIÓN</h3>
+        </div>
+        <div class="items-stack">
+          <div class="item-row">
+            <div class="item-left"><div class="queue-pill-icon"></div><div><div class="item-id">Bloque #57</div><div class="item-meta" style="color:#facc15">Siguiente en cola • 5 elementos</div></div></div>
+          </div>
+          <div class="item-row">
+            <div class="item-left"><div class="queue-pill-icon"></div><div><div class="item-id">Bloque #58</div><div class="item-meta" style="color:#facc15">Posición 2 en la cola • 5 elementos</div></div></div>
+          </div>
+          <div class="item-row">
+            <div class="item-left"><div class="queue-pill-icon active"></div><div><div class="item-id">Bloque #61</div><div class="item-meta" style="color:#4ade80">En proceso • 5 elementos</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Caja visual de Enviar enlaces (sin logica externa) -->
+      <div class="stat-card">
+        <div class="list-header">
+          <h3>Enviar enlaces</h3>
+          <span class="list-link">Máximo 5 por envío</span>
+        </div>
+        <div class="field" style="margin-bottom:12px">
+          <label for="boxEnlaces">Enlaces, uno por línea</label>
+          <textarea id="boxEnlaces" rows="5" placeholder="https://ejemplo.com"></textarea>
+        </div>
+        <div class="format-hint">
+          Formato de ejemplo: <code>https://ejemplo.com</code>
+        </div>
+        <button type="button" id="btnVisualSend" class="btn-gradient" style="margin-top:14px">
+          ✈ Enviar enlaces
+        </button>
+        <div id="visualSendMsg" class="feedback"></div>
+      </div>
+
+      <!-- Mis enlaces (tabla visual) -->
+      <div class="list-card">
+        <div class="list-header">
+          <h3>Mis enlaces</h3>
+          <span class="list-link">Todos los bloques</span>
+        </div>
+        <div class="items-stack">
+          <div class="item-row">
+            <div><div class="item-id">216273353</div><div class="item-meta">https://ejemplo.com</div></div>
+            <span class="pill-queue">• En cola</span>
+          </div>
+          <div class="item-row">
+            <div><div class="item-id">216275274</div><div class="item-meta">https://ejemplo.com</div></div>
+            <span class="pill-done"><canvas class="pill-lava-cv"></canvas><span>• Completado</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloques ejecutados (barras 100%) -->
+      <div class="list-card">
+        <div class="list-header">
+          <h3>Bloques completados</h3>
+          <span class="list-link">Tasa de éxito</span>
+        </div>
+        <div class="items-stack">
+          <div class="stat-card" style="padding:14px">
+            <div class="stat-row"><span class="item-id">Bloque #56</span><span class="item-id">100%</span></div>
+            <div class="progress-track" style="margin:8px 0"><div class="progress-fill" style="width:100%"></div></div>
+            <div class="item-meta" style="color:#4ade80">5 completados • 0 fallidos</div>
+          </div>
+          <div class="stat-card" style="padding:14px">
+            <div class="stat-row"><span class="item-id">Bloque #55</span><span class="item-id">100%</span></div>
+            <div class="progress-track" style="margin:8px 0"><div class="progress-fill" style="width:100%"></div></div>
+            <div class="item-meta" style="color:#4ade80">5 completados • 0 fallidos</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    </div>
+  </main>
+  <script src="app.js?v=10"></script>
+</body>
+</html>
