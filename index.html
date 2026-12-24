@@ -54,6 +54,7 @@
             </button>
           </div>
         </div>
+        
         <label class="checkbox-row">
           <input type="checkbox" id="keepSession" checked>
           <span class="checkmark"></span>
@@ -194,34 +195,37 @@
           <span class="list-link">Máximo 5 por envío</span>
         </div>
         <div class="field" style="margin-bottom:12px">
+          <label for="dmcaNombre">Nombre completo del titular</label>
+          <div class="input-box">
+            <input type="text" id="dmcaNombre" placeholder="Ej. Ana María Gómez" required>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:12px">
           <label for="boxEnlaces">Enlaces, uno por línea</label>
-          <textarea id="boxEnlaces" rows="5" placeholder="https://ejemplo.com"></textarea>
+          <textarea id="boxEnlaces" rows="5" placeholder="https://megapersonals.eu"></textarea>
         </div>
         <div class="format-hint">
-          Formato de ejemplo: <code>https://ejemplo.com</code>
+          Sitios compatibles: <code>MegaPersonals</code> y <code>Escort Alligator</code>
         </div>
+        
+        <label class="checkbox-row" style="margin:12px 0">
+          <input type="checkbox" id="dmcaAuth" required>
+          <span class="checkmark"></span>
+          <span style="font-size:0.85rem">Autorizo al equipo legal a actuar como mi agente para solicitar el retiro DMCA y de privacidad.</span>
+        </label>
         <button type="button" id="btnVisualSend" class="btn-gradient" style="margin-top:14px">
-          ✈ Enviar enlaces
+          ✈ Enviar reclamos DMCA (Prueba Gratis)
         </button>
         <div id="visualSendMsg" class="feedback"></div>
       </div>
 
-      <!-- Mis enlaces (tabla visual) -->
+      <!-- Mis enlaces (en vivo) -->
       <div class="list-card">
         <div class="list-header">
           <h3>Mis enlaces</h3>
           <span class="list-link">Todos los bloques</span>
         </div>
-        <div class="items-stack">
-          <div class="item-row">
-            <div><div class="item-id">216273353</div><div class="item-meta">https://ejemplo.com</div></div>
-            <span class="pill-queue">• En cola</span>
-          </div>
-          <div class="item-row">
-            <div><div class="item-id">216275274</div><div class="item-meta">https://ejemplo.com</div></div>
-            <span class="pill-done"><canvas class="pill-lava-cv"></canvas><span>• Completado</span></span>
-          </div>
-        </div>
+        <div id="blocksLinksList" class="items-stack"></div>
       </div>
 
       <!-- Bloques ejecutados (barras 100%) -->
@@ -248,6 +252,29 @@
     
     </div>
   </main>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=21"></script>
+  <script src="dmca-sender.js?v=7"></script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
